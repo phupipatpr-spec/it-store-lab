@@ -1,174 +1,119 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="th">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PHUPIPAT IT Store | ระบบคลังสินค้า</title>
-  <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PHUPIPAT IT Store | คลังอุปกรณ์ไอที</title>
   <style>
-    body {
-      font-family: 'Prompt', sans-serif;
-      background: linear-gradient(135deg, #f4f6f8 0%, #eaf0f5 55%, #fff5dc 100%);
-      min-height: 100vh;
+    :root {
+      color-scheme: light;
+      font-family: "IBM Plex Sans Thai", Tahoma, sans-serif;
+      line-height: 1.55;
+      color: #182c43;
+      background: #f4f4ef;
+      --navy: #142b46;
+      --amber: #ffd070;
+      --line: #d0d7d9;
     }
-    .panel {
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(8px);
-      border: 1px solid #e2e8f0;
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; }
+    header { background: #fff; border-bottom: 1px solid var(--line); }
+    .masthead, main { width: min(1100px, 92%); margin: 0 auto; }
+    .masthead, .brand, .bar, .actions { display: flex; align-items: center; gap: 12px; }
+    .masthead { min-height: 70px; justify-content: space-between; }
+    .brand { color: var(--navy); font: 800 1.05rem/1.2 "Barlow", Arial, sans-serif; letter-spacing: .04em; }
+    .brand-mark { background: var(--navy); color: var(--amber); padding: 9px; border-radius: 7px; letter-spacing: -.08em; }
+    .masthead small { color: #465c6a; }
+    main { padding: clamp(26px, 6vh, 72px) 0 50px; }
+    h1,h2,h3,p { margin: 0; }
+    h1,h2 { line-height: 1.35; }
+    #login { display: grid; grid-template-columns: 1.12fr 1fr; max-width: 940px; margin: 4vh auto; overflow: hidden; border: 1px solid #c6d0d6; border-radius: 18px; box-shadow: 0 18px 42px #142b460c; background: #fff; }
+    .identity { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; padding: clamp(24px, 4vw, 50px); color: #fff; background-color: var(--navy); background-image: radial-gradient(#ffffff25 1px, transparent 1px); background-size: 18px 18px; }
+    .identity strong { display: block; line-height: .98; font: 800 clamp(2.5rem, 4.9vw, 4rem)/1 "Barlow", Arial, sans-serif; letter-spacing: -.05em; }
+    .identity strong span { color: var(--amber); }
+    .identity p { margin-top: 14px; color: #dbe6ef; }
+    .chip { position: relative; align-self: flex-end; display: grid; place-items: center; width: 88px; height: 88px; margin: 10px 8px; border: 2px solid #e2ba72; border-radius: 9px; box-shadow: inset 0 0 0 6px var(--navy), inset 0 0 0 7px #a9b5bc; color: var(--amber); font: bold 1.1rem monospace; letter-spacing: .12em; transform: rotate(-9deg); }
+    .chip::before, .chip::after { content: ""; position: absolute; pointer-events: none; }
+    .chip::before { inset: 8px -10px; background: repeating-linear-gradient(0deg, #c4ced3 0 3px, transparent 3px 10px) left / 7px 100% no-repeat, repeating-linear-gradient(0deg, #c4ced3 0 3px, transparent 3px 10px) right / 7px 100% no-repeat; }
+    .chip::after { inset: -10px 8px; background: repeating-linear-gradient(90deg, #c4ced3 0 3px, transparent 3px 10px) top / 100% 7px no-repeat, repeating-linear-gradient(90deg, #c4ced3 0 3px, transparent 3px 10px) bottom / 100% 7px no-repeat; }
+    .login-panel { padding: clamp(26px, 4.4vw, 54px); }
+    .login-panel h1 { font-size: clamp(1.55rem, 3vw, 2rem); margin-bottom: 24px; }
+    label { display: block; margin: 14px 0; font-weight: 600; }
+    input, textarea, button { font: inherit; }
+    input, textarea { width: 100%; display: block; margin-top: 5px; padding: 10px 12px; border: 1px solid #92a2b0; border-radius: 7px; background: #fcfcfa; color: var(--navy); }
+    textarea { resize: vertical; }
+    button { cursor: pointer; min-height: 42px; padding: 8px 16px; border: 1px solid #a3b0ba; border-radius: 7px; background: white; color: var(--navy); font-weight: 600; }
+    button:hover { background: #f0f3f5; }
+    button[type=submit] { background: var(--amber); border-color: #c89a4b; }
+    button[type=submit]:hover { background: #ffc454; }
+    #loginForm button { width: 100%; margin-top: 8px; }
+    button:disabled { opacity: .55; cursor: default; }
+    :focus-visible { outline: 3px solid #306aaa; outline-offset: 3px; }
+    [hidden] { display: none !important; }
+    .bar { background: var(--navy); color: white; padding: 20px 26px; border-radius: 13px; border-left: 6px solid var(--amber); margin-bottom: 18px; justify-content: space-between; }
+    .bar, .actions { flex-wrap: wrap; }
+    #account { overflow-wrap: anywhere; }
+    .grid { display: grid; grid-template-columns: minmax(250px, .85fr) minmax(0, 1.4fr); gap: 18px; align-items: start; }
+    .grid section, .grid article { padding: clamp(18px, 3vw, 30px); background: white; border: 1px solid var(--line); border-radius: 13px; }
+    h2 { font-size: 1.25rem; margin-bottom: 16px; }
+    .item { border-top: 1px solid var(--line); padding: 14px 0; overflow-wrap: anywhere; }
+    .item p, .item small { color: #42566a; }
+    .item small { display: block; margin: 4px 0 8px; }
+    #notice:not(:empty) { margin: 0 auto 16px; max-width: 940px; border-left: 4px solid #b78526; padding: 10px 14px; background: #fff4d9; overflow-wrap: anywhere; }
+    @media (max-width: 700px) {
+      #login, .grid { grid-template-columns: 1fr; }
+      #login { margin: 0 auto; }
+      .identity { flex-direction: row; align-items: center; gap: 12px; }
+      .identity strong { font-size: 2.3rem; }
+      .chip { align-self: center; width: 55px; height: 55px; flex-shrink: 0; font-size: .8rem; }
+      .bar { padding: 18px; }
     }
-    .hidden { display: none !important; }
-    #loginSection, #appSection header { border-top: 5px solid #192e48; }
-    #loginSection .space-y-1 > span { background: #192e48; color: #ffda85; letter-spacing: .08em; }
-    form button[type="submit"] { background: #ffd070; color: #172d47; }
-    form button[type="submit"]:hover { background: #f9bf45; }
+    @media (max-width: 420px) { .masthead small { display: none; } .chip { display: none; } }
   </style>
 </head>
-<body class="p-4 md:p-8 text-slate-700">
-  <div class="max-w-6xl mx-auto space-y-6">
-
-    <!-- แจ้งเตือนกรณีลืมใส่ firebaseConfig -->
-    <div id="configWarning" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-4 text-sm text-amber-800">
-      <strong>ยังไม่ได้ตั้งค่า Firebase:</strong> กรุณานำค่า <code>firebaseConfig</code> มาวางในไฟล์นี้ก่อนใช้งาน
+<body>
+  <header>
+    <div class="masthead">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">PH</span>PHUPIPAT IT Store</div>
+      <small>คลังอุปกรณ์ไอที</small>
     </div>
-
-    <!-- =====================================================================
-         ส่วนที่ 1: กล่องเข้าสู่ระบบ (แสดงเมื่อยังไม่ล็อกอิน)
-         ===================================================================== -->
-    <section id="loginSection" class="max-w-md mx-auto mt-10 panel rounded-2xl p-6 md:p-8 shadow-sm space-y-5">
-      <div class="space-y-1">
-        <span class="text-xs font-medium px-3 py-1 rounded-full bg-indigo-100 text-indigo-700">
-          PHUPIPAT IT STORE
-        </span>
-        <h1 class="text-2xl font-semibold text-slate-800 pt-1">เข้าสู่ระบบจัดการสินค้า</h1>
-        <p class="text-sm text-slate-500">
-          กรุณาล็อกอินด้วยบัญชี Email / Password ก่อนเข้าถึงข้อมูลใน Collection <code>products</code>
-        </p>
+  </header>
+  <main>
+    <p id="notice" role="status">กำลังโหลดระบบ…</p>
+    <section id="login" hidden>
+      <div class="identity">
+        <div><strong lang="en">PHUPIPAT<br><span>IT STORE</span></strong>
+          <p>คลังอุปกรณ์ไอทีของภูพิภัตร</p>
+        </div>
+        <div class="chip" aria-hidden="true">PHU</div>
       </div>
-
-      <form id="loginForm" class="space-y-4">
-        <div>
-          <label for="loginEmail" class="block text-sm font-medium mb-1">อีเมล (Email)</label>
-          <input type="email" id="loginEmail" required placeholder="staff@itstore.com"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300" />
-        </div>
-        <div>
-          <label for="loginPassword" class="block text-sm font-medium mb-1">รหัสผ่าน (Password)</label>
-          <input type="password" id="loginPassword" required placeholder="••••••••"
-            class="w-full px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300" />
-        </div>
-        <button type="submit"
-          class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium shadow-sm transition">
-          เข้าสู่ระบบ (Sign In)
-        </button>
+      <div class="login-panel">
+      <h1>เข้าสู่ระบบคลังสินค้า</h1>
+      <form id="loginForm">
+        <label>อีเมล<input id="email" type="email" autocomplete="username" required></label>
+        <label>รหัสผ่าน<input id="password" type="password" autocomplete="current-password" required></label>
+        <button type="submit">เข้าสู่ระบบ</button>
       </form>
+      </div>
     </section>
-
-    <!-- =====================================================================
-         ส่วนที่ 2: หน้าจัดการสินค้า (ซ่อนไว้จนกว่าจะล็อกอินสำเร็จ)
-         ===================================================================== -->
-    <div id="appSection" class="hidden space-y-6">
-
-      <!-- แถบสถานะผู้ใช้ปัจจุบันและปุ่ม Logout -->
-      <header class="panel rounded-2xl p-5 shadow-sm flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-        <div>
-          <div class="flex items-center gap-2">
-            <span class="text-xs font-medium px-3 py-1 rounded-full bg-emerald-100 text-emerald-800">
-              ● Authenticated
-            </span>
-            <span class="text-xs text-slate-500">
-              ผู้ใช้งาน: <strong id="currentUserEmail" class="text-slate-800">-</strong>
-            </span>
-          </div>
-          <h2 class="text-xl font-semibold text-slate-800 mt-1">
-            PHUPIPAT IT Store — คลังสินค้าของภูพิภัตร
-          </h2>
-        </div>
-
-        <div class="flex flex-wrap gap-2">
-          <button id="btnSeedProducts" type="button"
-            class="px-3.5 py-2 rounded-xl bg-sky-100 hover:bg-sky-200 text-sky-800 text-xs font-medium transition">
-            + โหลดข้อมูลตัวอย่าง
-          </button>
-          <button id="btnLogout" type="button"
-            class="px-4 py-2 rounded-xl bg-rose-100 hover:bg-rose-200 text-rose-700 text-xs font-medium transition">
-            ออกจากระบบ (Logout)
-          </button>
-        </div>
-      </header>
-
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        <!-- ฟอร์มเพิ่มสินค้าใหม่ -->
-        <section class="lg:col-span-5 panel rounded-2xl p-6 shadow-sm h-fit">
-          <h3 class="text-lg font-semibold text-slate-800 mb-4">เพิ่ม Document สินค้าใหม่</h3>
-          <form id="productForm" class="space-y-4">
-            <div>
-              <label class="block text-sm font-medium mb-1">ชื่อสินค้า (name)</label>
-              <input type="text" id="prodName" required placeholder="เช่น ESP32-S3 DevKit"
-                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300" />
-            </div>
-
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-sm font-medium mb-1">หมวดหมู่ (category)</label>
-                <input type="text" id="prodCategory" required placeholder="Microcontroller"
-                  class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300" />
-              </div>
-              <div>
-                <label class="block text-sm font-medium mb-1">ราคา (price)</label>
-                <input type="number" id="prodPrice" required min="0" step="1" placeholder="350"
-                  class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300" />
-              </div>
-            </div>
-
-            <div>
-              <label class="block text-sm font-medium mb-1">คุณสมบัติเฉพาะ (specs — JSON)</label>
-              <textarea id="prodSpecs" rows="2"
-                class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-white font-mono text-xs focus:outline-none focus:ring-2 focus:ring-indigo-300">{"cpu": "Dual-Core", "flash": "16MB"}</textarea>
-            </div>
-
-            <button type="submit"
-              class="w-full py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-sm font-medium shadow-sm transition">
-              บันทึกขึ้น Cloud Firestore
-            </button>
+    <div id="inventory" hidden>
+      <div class="bar"><h1>คลังสินค้าของภูพิภัตร</h1><div class="actions"><span id="account"></span><button id="logout">ออกจากระบบ</button></div></div>
+      <div class="grid">
+        <section><h2 id="formTitle">เพิ่มสินค้า</h2>
+          <form id="productForm">
+            <label>ชื่อสินค้า<input id="productName" required maxlength="160" placeholder="เช่น ESP32 DevKit"></label>
+            <label>หมวดหมู่<input id="category" required maxlength="100" placeholder="เช่น บอร์ดไมโครคอนโทรลเลอร์"></label>
+            <label>ราคา (บาท)<input id="price" type="number" min="0" step="0.01" required></label>
+            <label>คุณสมบัติสินค้า (JSON ถ้ามี)<textarea id="specs" rows="3" placeholder='{"หน่วยความจำ": "4 MB"}'></textarea></label>
+            <div class="actions"><button type="submit" id="save">บันทึกสินค้า</button><button type="button" id="cancel" hidden>ยกเลิกการแก้ไข</button></div>
           </form>
         </section>
-
-        <!-- รายการสินค้าแบบ Real-time -->
-        <section class="lg:col-span-7 space-y-4">
-          <div class="panel rounded-2xl p-4 shadow-sm flex flex-col sm:flex-row gap-3 items-center justify-between">
-            <input type="text" id="searchInput" placeholder="ค้นหาชื่อสินค้า หรือ หมวดหมู่..."
-              class="w-full sm:w-72 px-3.5 py-2 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigo-300" />
-            <div class="text-sm text-slate-500">
-              ทั้งหมด: <strong id="totalCount" class="text-indigo-600">0</strong> รายการ
-            </div>
-          </div>
-
-          <div id="docList" class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div class="md:col-span-2 panel rounded-2xl p-10 text-center text-slate-400">
-              รอการเข้าสู่ระบบ...
-            </div>
-          </div>
-        </section>
+        <article><h2>รายการสินค้า</h2><div id="list"></div></article>
       </div>
     </div>
-
-  </div>
-
+  </main>
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
-    import {
-      getFirestore, collection, addDoc, updateDoc, deleteDoc, doc,
-      onSnapshot, query, orderBy, serverTimestamp, writeBatch
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
-    import {
-      getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
-    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-
-    // =========================================================================
-    // การตั้งค่าโปรเจกต์ Firebase ของภูพิภัตร
-    // =========================================================================
+    // การตั้งค่า Web App ของโปรเจกต์ IT Store
     const firebaseConfig = {
       apiKey: "AIzaSyAWuf8fXXjcYInm4CL_wSLMQLYSVW7QAmg",
       authDomain: "it-store-lab-40ce7.firebaseapp.com",
@@ -178,232 +123,154 @@
       appId: "1:1094856577343:web:98f595898770ec6809c38a"
     };
 
-    if (firebaseConfig.apiKey === "YOUR_API_KEY") {
-      document.getElementById("configWarning").classList.remove("hidden");
-      throw new Error("Missing Firebase Configuration");
+    const el = id => document.getElementById(id);
+    const notice = message => { el("notice").textContent = message; };
+    if (!firebaseConfig.apiKey || !firebaseConfig.projectId || !firebaseConfig.appId) {
+      notice("ก่อนเริ่ม ให้เปิด index.html ใน VS Code แล้ววาง firebaseConfig ของ Web App จาก Firebase Project settings จากนั้นบันทึกและโหลดหน้าใหม่");
+    } else {
+      start().catch(error => notice("เปิดระบบไม่สำเร็จ กรุณาตรวจการเชื่อมต่อและ firebaseConfig (" + (error.code || error.message) + ")"));
     }
 
-    const app = initializeApp(firebaseConfig);
-    const db = getFirestore(app);
-    const auth = getAuth(app);
-    const productsCol = collection(db, "products");
+    async function start() {
+      const base = "https://www.gstatic.com/firebasejs/11.0.2/";
+      const [{ initializeApp }, authAPI, dbAPI] = await Promise.all([
+        import(base + "firebase-app.js"), import(base + "firebase-auth.js"), import(base + "firebase-firestore.js")
+      ]);
+      const { getAuth, signInWithEmailAndPassword, onAuthStateChanged, signOut } = authAPI;
+      const { getFirestore, collection, doc, addDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy } = dbAPI;
+      const app = initializeApp(firebaseConfig);
+      const auth = getAuth(app);
+      const products = collection(getFirestore(app), "products");
+      let unsubscribe = null;
+      let editingId = null;
+      let session = 0;
 
-    let allProducts = [];
-    let unsubscribeProducts = null; // เก็บฟังก์ชันยกเลิก onSnapshot เมื่อ Logout
-
-    const loginSection = document.getElementById("loginSection");
-    const appSection = document.getElementById("appSection");
-    const currentUserEmail = document.getElementById("currentUserEmail");
-
-    function escapeHtml(value) {
-      const div = document.createElement("div");
-      div.textContent = String(value ?? "");
-      return div.innerHTML;
-    }
-
-    // =========================================================================
-    // จัดการฟอร์มเข้าสู่ระบบ (Sign In) และปุ่มออกจากระบบ (Sign Out)
-    // =========================================================================
-    document.getElementById("loginForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const email = document.getElementById("loginEmail").value.trim();
-      const password = document.getElementById("loginPassword").value;
-
-      try {
-        await signInWithEmailAndPassword(auth, email, password);
-        document.getElementById("loginForm").reset();
-        Swal.fire({ icon: "success", title: "เข้าสู่ระบบสำเร็จ", timer: 900, showConfirmButton: false });
-      } catch (err) {
-        console.error(err);
-        const configError = ["auth/configuration-not-found", "auth/operation-not-allowed"].includes(err.code);
-        const message = configError
-          ? "ตรวจ Authentication → Sign-in method ในโปรเจกต์ it-store-lab-40ce7 แล้วเปิด Email/Password"
-          : "ตรวจบัญชีทดสอบใน Authentication → Users และลองเข้าสู่ระบบอีกครั้ง";
-        Swal.fire({icon: "error", title: "เข้าสู่ระบบไม่สำเร็จ", text: message + " (" + err.code + ")"});
+      function resetForm() {
+        editingId = null;
+        el("productForm").reset();
+        el("formTitle").textContent = "เพิ่มสินค้า";
+        el("cancel").hidden = true;
       }
-    });
 
-    document.getElementById("btnLogout").addEventListener("click", async () => {
-      await signOut(auth);
-    });
-
-    // =========================================================================
-    // ตรวจสถานะผู้ใช้ (onAuthStateChanged) และควบคุมการดึงข้อมูล products
-    // =========================================================================
-    onAuthStateChanged(auth, (user) => {
-      if (unsubscribeProducts) {
-        unsubscribeProducts();
-        unsubscribeProducts = null;
+      function stopListening() {
+        if (unsubscribe) unsubscribe();
+        unsubscribe = null;
       }
-      allProducts = [];
-      document.getElementById("docList").replaceChildren();
-      document.getElementById("totalCount").textContent = "0";
-      if (user) {
-        // กรณีล็อกอินสำเร็จ -> แสดงหน้าจัดการสินค้า และเริ่มฟังข้อมูลแบบ Real-time
-        loginSection.classList.add("hidden");
-        appSection.classList.remove("hidden");
-        currentUserEmail.textContent = user.email || user.uid;
 
-        const q = query(productsCol, orderBy("created_at", "desc"));
-        unsubscribeProducts = onSnapshot(q, (snapshot) => {
-          allProducts = snapshot.docs.map(d => ({ ...d.data(), id: d.id }));
-          renderProducts();
-        }, (err) => {
-          console.error(err);
-          Swal.fire("อ่านข้อมูลไม่ได้", "ตรวจสอบ Firestore Security Rules (ต้องอนุญาต request.auth != null)", "error");
+      function showSession(user) {
+        const currentSession = ++session;
+        stopListening();
+        resetForm();
+        el("save").disabled = false;
+        el("list").replaceChildren();
+        el("account").textContent = user?.email || "";
+        el("loginForm").reset();
+        el("inventory").hidden = !user;
+        el("login").hidden = !!user;
+        notice("");
+        if (!user) return;
+        el("list").textContent = "กำลังอ่านรายการสินค้า…";
+        unsubscribe = onSnapshot(query(products, orderBy("created_at", "desc")), snapshot => {
+          if (session !== currentSession) return;
+          el("list").replaceChildren(...snapshot.docs.map(renderProduct));
+          if (snapshot.empty) el("list").textContent = "ยังไม่มีสินค้า";
+        }, error => {
+          if (session === currentSession) el("list").textContent = "อ่านรายการไม่ได้ กรุณาตรวจ Firestore Rules (" + error.code + ")";
         });
-      } else {
-        // กรณียังไม่ล็อกอิน หรือกด Logout -> ยกเลิกการฟังข้อมูล และซ่อนหน้าจัดการสินค้า
-        appSection.classList.add("hidden");
-        loginSection.classList.remove("hidden");
-        currentUserEmail.textContent = "-";
-      }
-    });
-
-    // =========================================================================
-    // ส่วนจัดการ CRUD สินค้า (Create, Read, Update, Delete)
-    // =========================================================================
-    function renderProducts() {
-      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
-      const filtered = allProducts.filter(p =>
-        String(p.name || "").toLowerCase().includes(keyword) ||
-        String(p.category || "").toLowerCase().includes(keyword)
-      );
-
-      document.getElementById("totalCount").textContent = filtered.length;
-      const listEl = document.getElementById("docList");
-
-      if (filtered.length === 0) {
-        listEl.innerHTML = `
-          <div class="md:col-span-2 panel rounded-2xl p-10 text-center text-slate-400">
-            ไม่พบข้อมูลสินค้า — กดปุ่ม <strong>"+ โหลดข้อมูลตัวอย่าง"</strong> หรือเพิ่มรายการใหม่ด้านซ้าย
-          </div>`;
-        return;
       }
 
-      listEl.innerHTML = filtered.map((item, index) => `
-        <div class="panel rounded-2xl p-5 shadow-sm flex flex-col justify-between gap-3">
-          <div>
-            <div class="flex items-start justify-between gap-2">
-              <span class="text-xs font-medium px-2.5 py-0.5 rounded-full bg-indigo-50 text-indigo-700">
-                ${escapeHtml(item.category || "General")}
-              </span>
-              <span class="text-base font-semibold text-emerald-700">
-                ฿${Number(item.price ?? 0).toLocaleString()}
-              </span>
-            </div>
-            <h4 class="text-base font-semibold text-slate-800 mt-2">${escapeHtml(item.name)}</h4>
-            <pre class="mt-2 p-2.5 rounded-xl bg-slate-900 text-emerald-300 text-[11px] overflow-x-auto">${escapeHtml(JSON.stringify(item.specs || {}, null, 2))}</pre>
-          </div>
+      function renderProduct(snapshot) {
+        const item = snapshot.data();
+        const row = document.createElement("div");
+        row.className = "item";
+        const name = document.createElement("h3");
+        name.textContent = item.name;
+        const details = document.createElement("p");
+        details.textContent = item.category + " · " + Number(item.price).toLocaleString("th-TH", {style:"currency", currency:"THB"});
+        const specs = document.createElement("small");
+        specs.textContent = Object.keys(item.specs || {}).length ? JSON.stringify(item.specs) : "";
+        const actions = document.createElement("div");
+        actions.className = "actions";
+        const edit = document.createElement("button");
+        edit.textContent = "แก้ไข";
+        edit.onclick = () => {
+          editingId = snapshot.id;
+          el("formTitle").textContent = "แก้ไขสินค้า";
+          el("productName").value = item.name;
+          el("category").value = item.category;
+          el("price").value = item.price;
+          el("specs").value = JSON.stringify(item.specs || {}, null, 2);
+          el("cancel").hidden = false;
+          el("productName").focus();
+        };
+        const remove = document.createElement("button");
+        remove.textContent = "ลบ";
+        remove.onclick = async () => {
+          if (!auth.currentUser || !confirm("ลบสินค้า " + item.name + " หรือไม่?")) return;
+          const currentSession = session;
+          remove.disabled = true;
+          try {
+            await deleteDoc(doc(products, snapshot.id));
+            if (session !== currentSession) return;
+            if (editingId === snapshot.id) resetForm();
+            notice("ลบสินค้าแล้ว");
+          } catch (error) {
+            if (session === currentSession) notice("ลบไม่สำเร็จ (" + error.code + ")");
+          } finally { remove.disabled = false; }
+        };
+        actions.append(edit, remove);
+        row.append(name, details, specs, actions);
+        return row;
+      }
 
-          <div class="flex gap-2 pt-2 border-t border-slate-100">
-            <button type="button" data-edit="${index}"
-              class="flex-1 py-1.5 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-800 text-xs font-medium transition">
-              แก้ราคา
-            </button>
-            <button type="button" data-delete="${index}"
-              class="flex-1 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-medium transition">
-              ลบรายการ
-            </button>
-          </div>
-        </div>
-      `).join("");
-      listEl.querySelectorAll("[data-edit]").forEach(button => {
-        const item = filtered[Number(button.dataset.edit)];
-        button.onclick = () => editPrice(item.id, item.price);
-      });
-      listEl.querySelectorAll("[data-delete]").forEach(button => {
-        const item = filtered[Number(button.dataset.delete)];
-        button.onclick = () => deleteProduct(item.id);
-      });
-    }
-
-    document.getElementById("productForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      const name = document.getElementById("prodName").value.trim();
-      const category = document.getElementById("prodCategory").value.trim();
-      const price = Number(document.getElementById("prodPrice").value);
-      const specsRaw = document.getElementById("prodSpecs").value.trim();
-
-      let specs = {};
-      if (specsRaw) {
+      el("loginForm").onsubmit = async event => {
+        event.preventDefault();
+        const button = el("loginForm").querySelector("button");
+        button.disabled = true;
         try {
-          specs = JSON.parse(specsRaw);
-        } catch {
-          Swal.fire("JSON ไม่ถูกต้อง", "กรุณาตรวจสอบรูปแบบ JSON ในช่อง specs", "error");
-          return;
-        }
-      }
+          await signInWithEmailAndPassword(auth, el("email").value.trim(), el("password").value);
+        } catch (error) {
+          notice("เข้าสู่ระบบไม่สำเร็จ ตรวจอีเมลและรหัสผ่าน (" + error.code + ")");
+        } finally { button.disabled = false; }
+      };
 
-      try {
-        await addDoc(productsCol, {
-          name,
-          category,
-          price,
-          specs,
-          created_by: auth.currentUser?.email || "unknown",
-          created_at: serverTimestamp()
-        });
-        document.getElementById("productForm").reset();
-        Swal.fire({ icon: "success", title: "บันทึกสินค้าเรียบร้อย", timer: 900, showConfirmButton: false });
-      } catch (err) {
-        console.error(err);
-        Swal.fire("บันทึกไม่สำเร็จ", "ตรวจสอบสิทธิ์ใน Firestore Rules", "error");
-      }
-    });
+      el("logout").onclick = async () => {
+        el("logout").disabled = true;
+        showSession(null);
+        el("login").hidden = true;
+        try { await signOut(auth); }
+        catch (error) {
+          showSession(auth.currentUser);
+          notice("ออกจากระบบไม่สำเร็จ (" + error.code + ")");
+        } finally { el("logout").disabled = false; }
+      };
 
-    async function editPrice(id, currentPrice) {
-      const { value: newPrice } = await Swal.fire({
-        title: "แก้ไขราคาสินค้า (บาท)",
-        input: "number",
-        inputValue: currentPrice,
-        inputAttributes: { min: "0", step: "0.01" },
-        showCancelButton: true,
-        confirmButtonText: "บันทึก",
-        cancelButtonText: "ยกเลิก"
-      });
-      if (newPrice != null && newPrice !== "" && Number.isFinite(Number(newPrice)) && Number(newPrice) >= 0) {
-        await updateDoc(doc(db, "products", id), {
-          price: Number(newPrice),
-          updated_by: auth.currentUser?.email || "unknown"
-        });
-      }
-    };
+      el("productForm").onsubmit = async event => {
+        event.preventDefault();
+        if (!auth.currentUser || el("save").disabled) return;
+        const name = el("productName").value.trim();
+        const category = el("category").value.trim();
+        if (!name || !category) return notice("กรุณากรอกชื่อสินค้าและหมวดหมู่");
+        let specs;
+        try { specs = JSON.parse(el("specs").value.trim() || "{}"); }
+        catch { return notice('กรุณากรอก JSON เช่น {"สี":"ดำ"}'); }
+        if (!specs || Array.isArray(specs) || typeof specs !== "object") return notice("คุณสมบัติสินค้าต้องเป็น JSON รูปแบบ { }");
+        const data = {name, category, price: el("price").valueAsNumber, specs};
+        const now = new Date().toISOString();
+        const currentSession = session;
+        el("save").disabled = true;
+        try {
+          if (editingId) await updateDoc(doc(products, editingId), {...data, updated_at: now});
+          else await addDoc(products, {...data, created_at: now});
+          if (session === currentSession) { resetForm(); notice("บันทึกสินค้าแล้ว"); }
+        } catch (error) {
+          if (session === currentSession) notice("บันทึกไม่สำเร็จ (" + error.code + ")");
+        } finally { if (session === currentSession) el("save").disabled = false; }
+      };
 
-    async function deleteProduct(id) {
-      const res = await Swal.fire({
-        title: "ยืนยันการลบสินค้า?",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonColor: "#e11d48",
-        confirmButtonText: "ลบ",
-        cancelButtonText: "ยกเลิก"
-      });
-      if (res.isConfirmed) {
-        await deleteDoc(doc(db, "products", id));
-      }
-    };
-
-    document.getElementById("btnSeedProducts").addEventListener("click", async () => {
-      const samples = [
-        { name: "ESP32-S3 DevKitC-1", category: "Microcontroller", price: 320, specs: { cpu: "Dual-Core 240MHz", wifi: "802.11 b/g/n", bluetooth: "BLE 5" } },
-        { name: "DHT22 Temp & Humidity", category: "Sensor", price: 145, specs: { temp_range: "-40 to 80C", accuracy: "±0.5C" } },
-        { name: "Raspberry Pi 5 (8GB)", category: "SBC", price: 3290, specs: { ram: "8GB LPDDR4X", storage: "microSD / PCIe" } }
-      ];
-      const batch = writeBatch(db);
-      samples.forEach(item => {
-        const ref = doc(productsCol);
-        batch.set(ref, {
-          ...item,
-          created_by: auth.currentUser?.email || "unknown",
-          created_at: serverTimestamp()
-        });
-      });
-      await batch.commit();
-      Swal.fire({ icon: "success", title: "เพิ่มข้อมูลตัวอย่าง 3 รายการแล้ว", timer: 1000, showConfirmButton: false });
-    });
-
-    document.getElementById("searchInput").addEventListener("input", renderProducts);
+      el("cancel").onclick = resetForm;
+      onAuthStateChanged(auth, showSession);
+    }
   </script>
 </body>
 </html>
